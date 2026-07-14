@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Notes — Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="topbar-root"></div>
+
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Ship's log</span>
+          <h1>Notes</h1>
+          <p class="sub">Loose thoughts, references, and things worth pinning to the chart table.</p>
+        </div>
+        <button class="btn btn-primary" id="newNoteBtn">+ New note</button>
+      </div>
+
+      <div id="notesGrid" class="notes-grid"></div>
+    </main>
+  </div>
+
+  <div id="modalOverlay" style="display:none; position:fixed; inset:0; background:rgba(16,29,47,0.55); z-index:50; align-items:center; justify-content:center;">
+    <div class="card" style="width:100%; max-width:420px;">
+      <h3>New note</h3>
+      <div id="noteAlert"></div>
+      <form id="noteForm">
+        <div class="field">
+          <label for="nTitle">Title</label>
+          <input id="nTitle" required maxlength="80" placeholder="Ideas for the launch" />
+        </div>
+        <div class="field">
+          <label for="nBody">Note</label>
+          <textarea id="nBody" placeholder="Write it down before it drifts..."></textarea>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:6px;">
+          <button type="button" class="btn btn-outline" id="cancelNoteBtn" style="flex:1;">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">Save note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/notes.js"></script>
+</body>
+</html>

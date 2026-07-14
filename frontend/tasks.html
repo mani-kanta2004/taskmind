@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tasks — Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="topbar-root"></div>
+
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Charted work</span>
+          <h1>Tasks</h1>
+          <p class="sub">Drag your attention, not your tasks — move status as you go.</p>
+        </div>
+        <button class="btn btn-primary" id="newTaskBtn">+ New task</button>
+      </div>
+
+      <div class="toolbar">
+        <select id="priorityFilter">
+          <option value="">All priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+
+      <div class="task-columns">
+        <div class="task-col">
+          <h3>Backlog <span id="countBacklog">0</span></h3>
+          <div id="colBacklog"></div>
+        </div>
+        <div class="task-col">
+          <h3>In progress <span id="countProgress">0</span></h3>
+          <div id="colProgress"></div>
+        </div>
+        <div class="task-col">
+          <h3>Done <span id="countDone">0</span></h3>
+          <div id="colDone"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- New task modal (simple inline card, no external modal lib) -->
+  <div id="modalOverlay" style="display:none; position:fixed; inset:0; background:rgba(16,29,47,0.55); z-index:50; align-items:center; justify-content:center;">
+    <div class="card" style="width:100%; max-width:420px;">
+      <h3>New task</h3>
+      <div id="taskAlert"></div>
+      <form id="taskForm">
+        <div class="field">
+          <label for="tTitle">Title</label>
+          <input id="tTitle" required maxlength="80" placeholder="Draft the outline" />
+        </div>
+        <div class="field">
+          <label for="tDesc">Description</label>
+          <textarea id="tDesc" placeholder="Optional detail"></textarea>
+        </div>
+        <div class="field">
+          <label for="tPriority">Priority</label>
+          <select id="tPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tDue">Due date &amp; time (optional)</label>
+          <input id="tDue" type="datetime-local" />
+        </div>
+        <div style="display:flex; gap:10px; margin-top:6px;">
+          <button type="button" class="btn btn-outline" id="cancelTaskBtn" style="flex:1;">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">Save task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/tasks.js"></script>
+</body>
+</html>

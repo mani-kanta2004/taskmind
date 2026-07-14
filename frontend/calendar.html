@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calendar — Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="topbar-root"></div>
+
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Course over time</span>
+          <h1>Calendar</h1>
+          <p class="sub">Tasks plotted against the days they're due. Click a day to add one.</p>
+        </div>
+      </div>
+
+      <div class="cal-toolbar">
+        <div class="cal-nav-btns">
+          <button id="prevBtn">← Prev</button>
+          <button id="todayBtn">Today</button>
+          <button id="nextBtn">Next →</button>
+        </div>
+        <h2 id="monthLabel"></h2>
+      </div>
+
+      <div class="cal-grid" id="calGrid"></div>
+    </main>
+  </div>
+
+  <div id="modalOverlay" style="display:none; position:fixed; inset:0; background:rgba(16,29,47,0.55); z-index:50; align-items:center; justify-content:center;">
+    <div class="card" style="width:100%; max-width:420px;">
+      <h3 id="dayModalTitle">New task</h3>
+      <div id="dayAlert"></div>
+      <form id="dayTaskForm">
+        <div class="field">
+          <label for="dTitle">Title</label>
+          <input id="dTitle" required maxlength="80" placeholder="Send the proposal" />
+        </div>
+        <div class="field">
+          <label for="dPriority">Priority</label>
+          <select id="dPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dTime">Due time</label>
+          <input id="dTime" type="time" value="09:00" />
+        </div>
+        <div id="dayExistingTasks" style="margin:14px 0;"></div>
+        <div style="display:flex; gap:10px; margin-top:6px;">
+          <button type="button" class="btn btn-outline" id="cancelDayBtn" style="flex:1;">Close</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">Add task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/calendar.js"></script>
+</body>
+</html>

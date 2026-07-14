@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="topbar-root"></div>
+
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Position report</span>
+          <h1>Your current bearing</h1>
+          <p class="sub">A snapshot of everything on your plate right now.</p>
+        </div>
+        <a href="tasks.html" class="btn btn-primary">+ New task</a>
+      </div>
+
+      <section class="grid-3" id="statCards"></section>
+
+      <section class="grid-2" style="margin-top:20px;">
+        <div class="card">
+          <h3>By priority</h3>
+          <div id="priorityBars" style="margin-top:14px;"></div>
+        </div>
+        <div class="card">
+          <h3>Recently plotted</h3>
+          <div id="recentTasks" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <p class="footer-note">Compass · MERN stack · email reminders for due tasks</p>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
